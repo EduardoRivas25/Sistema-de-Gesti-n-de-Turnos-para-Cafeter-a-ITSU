@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-cafe-50: #fbf7f3;
+  --color-cafe-100: #f3e9df;
+  --color-cafe-200: #e6d2bf;
+  --color-cafe-300: #d3b293;
+  --color-cafe-400: #bd8c66;
+  --color-cafe-500: #a8704a;
+  --color-cafe-600: #8f5a3c;
+  --color-cafe-700: #744733;
+  --color-cafe-800: #5c3a2c;
+  --color-cafe-900: #3d261d;
+  --color-cafe-950: #24150f;
+  --color-crema: #f6c66b;
+}
+
+body {
+  background-color: var(--color-cafe-50);
+  color: var(--color-cafe-950);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Ticket con bordes "perforados" */
+.ticket-corte {
+  position: relative;
+}
+.ticket-corte::before,
+.ticket-corte::after {
+  content: "";
+  position: absolute;
+  top: -12px;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: var(--color-cafe-50);
+}
+.ticket-corte::before { left: -12px; }
+.ticket-corte::after { right: -12px; }
+
+@keyframes entrar {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.animar-entrada { animation: entrar .35s ease-out backwards; }
+
+/* ---------- Modo oscuro ----------
+   Se invierte la escala "cafe" y las superficies blancas. Como los botones usan
+   bg-cafe-900 + text-white, al invertir ambos el contraste se mantiene. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+.dark {
+  color-scheme: dark;
+  --color-cafe-50: #140d09;
+  --color-cafe-100: #22170f;
+  --color-cafe-200: #3a2a20;
+  --color-cafe-300: #5c4537;
+  --color-cafe-400: #8a6d5a;
+  --color-cafe-500: #ac8e79;
+  --color-cafe-600: #c9ad97;
+  --color-cafe-700: #dcc4af;
+  --color-cafe-800: #ead9c8;
+  --color-cafe-900: #f5e9dc;
+  --color-cafe-950: #fcf6ef;
+  --color-white: #1d130d;
+
+  /* Colores de estado: fondos translúcidos y textos más claros */
+  --color-emerald-50: rgb(16 185 129 / .14);
+  --color-emerald-200: rgb(16 185 129 / .35);
+  --color-emerald-700: #6ee7b7;
+  --color-emerald-800: #a7f3d0;
+  --color-amber-50: rgb(245 158 11 / .14);
+  --color-amber-200: rgb(245 158 11 / .35);
+  --color-amber-700: #fcd34d;
+  --color-amber-800: #fde68a;
+  --color-amber-900: #fef3c7;
+  --color-sky-50: rgb(14 165 233 / .14);
+  --color-sky-200: rgb(14 165 233 / .35);
+  --color-sky-700: #7dd3fc;
+  --color-red-50: rgb(239 68 68 / .14);
+  --color-red-100: rgb(239 68 68 / .24);
+  --color-red-200: rgb(239 68 68 / .4);
+  --color-red-600: #f87171;
+  --color-red-700: #fca5a5;
+  --color-red-800: #fecaca;
+  --color-violet-50: rgb(139 92 246 / .16);
+  --color-violet-200: rgb(139 92 246 / .4);
+  --color-violet-700: #c4b5fd;
+  --color-orange-50: rgb(249 115 22 / .14);
+  --color-orange-200: rgb(249 115 22 / .4);
+  --color-orange-700: #fdba74;
+  --color-stone-100: rgb(255 255 255 / .07);
+  --color-stone-200: rgb(255 255 255 / .14);
+  --color-stone-500: #a8a29e;
+  --color-stone-700: #d6d3d1;
+}
+
+/* Zonas que siempre se ven oscuras (encabezados, ticket, pantalla de TV):
+   dentro de ellas se restaura la paleta original */
+.dark .fijo {
+  --color-cafe-50: #fbf7f3;
+  --color-cafe-100: #f3e9df;
+  --color-cafe-200: #e6d2bf;
+  --color-cafe-300: #d3b293;
+  --color-cafe-400: #bd8c66;
+  --color-cafe-500: #a8704a;
+  --color-cafe-600: #8f5a3c;
+  --color-cafe-700: #744733;
+  --color-cafe-800: #5c3a2c;
+  --color-cafe-900: #3d261d;
+  --color-cafe-950: #24150f;
+  --color-white: #ffffff;
+  --color-emerald-100: #d1fae5;
+  --color-emerald-200: #a7f3d0;
+  --color-emerald-600: #059669;
+  --color-emerald-700: #047857;
+  --color-emerald-800: #065f46;
+}
+
+/* Las ilustraciones claras se ven mejor con un fondo suave en modo oscuro */
+.dark .fondo-producto { filter: saturate(.75) brightness(.55); }
+
+html { transition: background-color .3s; }
+::selection { background: var(--color-crema); color: #24150f; }
